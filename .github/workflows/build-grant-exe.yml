@@ -12,6 +12,7 @@ on:
     paths:
       - "grant_gui.py"
       - "test_grant_gui.py"
+      - ".github/workflows/build-grant-exe.yml"
   workflow_dispatch:
 
 jobs:
