@@ -30,7 +30,7 @@ jobs:
           python test_grant_gui.py
       - name: Build the exe (onefile, no console)
         run: >
-          python -m pyinstaller --onefile --noconsole
+          python -m PyInstaller --onefile --noconsole
           --name TelecomServiceGrantTool --clean grant_gui.py
       - name: Upload the exe
         uses: actions/upload-artifact@v4
