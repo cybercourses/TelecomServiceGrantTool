@@ -488,7 +488,7 @@ def _dpapi_protect(data: bytes) -> bytes:
     try:
         return ctypes.string_at(blob_out.pbData, blob_out.cbData)
     finally:
-        crypt32.LocalFree(blob_out.pbData)
+        ctypes.windll.kernel32.LocalFree(blob_out.pbData)
 
 
 def _dpapi_unprotect(data: bytes) -> bytes:
@@ -511,7 +511,7 @@ def _dpapi_unprotect(data: bytes) -> bytes:
     try:
         return ctypes.string_at(blob_out.pbData, blob_out.cbData)
     finally:
-        crypt32.LocalFree(blob_out.pbData)
+        ctypes.windll.kernel32.LocalFree(blob_out.pbData)
 
 
 class TokenStore:
