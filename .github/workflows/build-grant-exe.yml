@@ -1,0 +1,40 @@
+# Build TelecomServiceGrantTool.exe on Windows
+# PyInstaller cannot cross-compile from Linux, so this workflow builds
+# the .exe on a Windows runner. No token or secret is involved in the
+# build: the token is pasted once by Khaled on first run and stored
+# encrypted with Windows DPAPI on his PC. The binary is NOT
+# code-signed (signing needs a paid certificate).
+name: build-grant-exe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "grant_gui.py"
+      - "test_grant_gui.py"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+      - name: Syntax + GUI smoke test
+        run: |
+          python -m py_compile grant_gui.py test_grant_gui.py
+          python test_grant_gui.py
+      - name: Build the exe (onefile, no console)
+        run: >
+          python -m pyinstaller --onefile --noconsole
+          --name TelecomServiceGrantTool --clean grant_gui.py
+      - name: Upload the exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelecomServiceGrantTool-windows
+          path: dist/TelecomServiceGrantTool.exe
+          if-no-files-found: error

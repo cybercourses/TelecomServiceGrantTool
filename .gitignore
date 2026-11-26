@@ -1,0 +1,7 @@
+# PyInstaller build output — never commit the binary.
+dist/
+build/
+*.spec
+__pycache__/
+# The encrypted token file (created on first run on Khaled's PC).
+token.dat
